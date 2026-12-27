@@ -29,10 +29,6 @@ reference:
     contents:
       - aal_atlases
 
-  - title: "3D Visualization"
-    contents:
-      - ggseg3d_aal
-
   - title: "Package"
     contents:
       - ggsegAAL-package

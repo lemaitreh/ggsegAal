@@ -1,20 +1,25 @@
 Package: ggsegAAL
-Title: Automated Anatomical Labeling Atlases for the ggseg Ecosystem
-Version: 3.0.0
+Title: Automated Anatomical Labeling Atlases for the ggsegverse
+Version: 4.0.0
 Authors@R: person("Hervé", "Lemaître", email = "herve.lemaitre@u-bordeaux.fr", role = c("aut", "cre"))
-Description: Provides cortical, subcortical and cerebellar representations of the AAL1, AAL2 and AAL3 Automated Anatomical Labeling atlases for the ggseg ecosystem. AAL1 contains 116 regions, AAL2 contains 120 regions, and the AAL3 representation contains 166 regions. Cortical atlases use the Colin27 surface, subcortical atlases include cortical anatomical context, and cerebellar atlases use the SUIT surface and flatmap.
+Description: Provides cortical, subcortical and cerebellar representations of the AAL1, AAL2 and AAL3 Automated Anatomical Labeling atlases for the ggsegverse. AAL1 contains 116 regions, AAL2 contains 120 regions, and the AAL3 representation contains 166 regions. Cortical atlases are projected onto the FreeSurfer fsaverage5 surface, subcortical atlases are drawn inside the fsaverage5 cortical ribbon, and cerebellar atlases use the SUIT surface and flatmap.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
     R (>= 3.5)
+Imports:
+    ggseg.formats (>= 0.0.4.9073)
 Suggests:
-    ggseg,
+    ggseg (>= 2.2.1.9042),
+    ggseg3d (>= 2.1.2.9038),
     ggplot2,
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
 Remotes:
-    ggsegverse/ggseg
+    ggsegverse/ggseg,
+    ggsegverse/ggseg.formats,
+    ggsegverse/ggseg3d
 URL: https://github.com/lemaitreh/ggsegAal
 BugReports: https://github.com/lemaitreh/ggsegAal/issues
 Roxygen: list(markdown = TRUE)
@@ -25,6 +30,4 @@ Config/Needs/lint:
     future,
     progressr,
     ggsegverse/ggseg.extra
-Imports: 
-    ggseg3d
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

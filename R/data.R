@@ -1,4 +1,3 @@
-
 #' Automated Anatomical Labeling atlases
 #'
 #' Accessors for the AAL1, AAL2 and AAL3 atlas families.
@@ -56,7 +55,7 @@ aal1_cortical <- function() .aal1_cor
 #' @describeIn aal_atlases
 #' AAL1 subcortical atlas containing 8 regions.
 #' @export
-aal1_subcortical <- function() .aal1_bg
+aal1_subcortical <- function() .aal1_sub
 
 
 #' @describeIn aal_atlases
@@ -75,7 +74,7 @@ aal2_cortical <- function() .aal2_cor
 #' @describeIn aal_atlases
 #' AAL2 subcortical atlas containing 8 regions.
 #' @export
-aal2_subcortical <- function() .aal2_bg
+aal2_subcortical <- function() .aal2_sub
 
 
 #' @describeIn aal_atlases
@@ -95,7 +94,7 @@ aal3_cortical <- function() .aal3_cor
 #' AAL3 subcortical atlas containing 50 regions,
 #' including thalamic subdivisions.
 #' @export
-aal3_subcortical <- function() .aal3_bg
+aal3_subcortical <- function() .aal3_sub
 
 
 #' @describeIn aal_atlases
@@ -114,4 +113,3 @@ aal <- function() aal1_cortical()
 #' Backwards-compatible alias for the AAL2 cortical atlas.
 #' @export
 aal2 <- function() aal2_cortical()
-

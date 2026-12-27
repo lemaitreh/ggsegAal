@@ -7,7 +7,7 @@
 \title{ggsegAAL: Automated Anatomical Labeling atlases}
 \description{
 The ggsegAAL package provides AAL1, AAL2 and AAL3
-representations for the ggseg ecosystem.
+representations for the ggsegverse.
 }
 \details{
 The atlas family is divided into cortical, subcortical
@@ -30,8 +30,8 @@ subdivisions, + 26 cerebellar = \strong{166 regions}.
 \section{Representations}{
 
 
-Cortical atlases are represented on the Colin27
-cortical surface.
+Cortical atlases are projected onto the FreeSurfer
+fsaverage5 surface.
 
 Subcortical atlases include a contextual cortical
 representation for 2D plotting.

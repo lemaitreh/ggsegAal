@@ -33,6 +33,7 @@ The development repository is
 
 ``` r
 library(ggsegAAL)
+library(ggseg.formats)
 ```
 
 ## Available atlases
@@ -48,36 +49,56 @@ label; it is *not* counted as an anatomical subcortical region.
 
 ## Two-dimensional visualizations
 
-The following calls plot each component. The cortical atlases use
-Colin27-based surface representations; cerebellar representations use
-SUIT-based geometry.
+The following calls plot each component. The cortical atlases are
+projected onto fsaverage5; cerebellar representations use SUIT-based
+geometry.
 
 ### AAL1
 
 ``` r
 library(ggsegAAL)
-library(ggseg)
-library(ggplot2)
-
-# Apply the original lookup-table colors using the atlas labels.
-# Keep the palette names unchanged (including lh_ and rh_ prefixes).
-plot_atlas_lut <- function(atlas) {
-  pal <- ggseg.formats::atlas_palette(atlas)
-  ggplot() +
-    ggseg::geom_brain(
-      atlas = atlas,
-      mapping = aes(fill = label),
-      show.legend = FALSE
-    ) +
-    scale_fill_manual(values = pal, guide = "none") +
-    theme_void() +
-    theme(legend.position = "none")
-}
+library(ggseg.formats)
 
 for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
+
+       hemi           region                 label          display
+    1  left       precentral       lh_Precentral_L       Precentral
+    2  left      frontal sup      lh_Frontal_Sup_L      Frontal_Sup
+    3  left  frontal sup orb  lh_Frontal_Sup_Orb_L  Frontal_Sup_Orb
+    4  left      frontal mid      lh_Frontal_Mid_L      Frontal_Mid
+    5  left  frontal mid orb  lh_Frontal_Mid_Orb_L  Frontal_Mid_Orb
+    6  left frontal inf oper lh_Frontal_Inf_Oper_L Frontal_Inf_Oper
+    7  left  frontal inf tri  lh_Frontal_Inf_Tri_L  Frontal_Inf_Tri
+    8  left  frontal inf orb  lh_Frontal_Inf_Orb_L  Frontal_Inf_Orb
+    9  left    rolandic oper    lh_Rolandic_Oper_L    Rolandic_Oper
+    10 left  supp motor area  lh_Supp_Motor_Area_L  Supp_Motor_Area
+
+        hemi      region         label     display
+    1   left hippocampus Hippocampus_L Hippocampus
+    2  right hippocampus Hippocampus_R Hippocampus
+    3   left    amygdala    Amygdala_L    Amygdala
+    4  right    amygdala    Amygdala_R    Amygdala
+    5   left     caudate     Caudate_L     Caudate
+    6  right     caudate     Caudate_R     Caudate
+    7   left     putamen     Putamen_L     Putamen
+    8  right     putamen     Putamen_R     Putamen
+    9   left    pallidum    Pallidum_L    Pallidum
+    10 right    pallidum    Pallidum_R    Pallidum
+
+        hemi          region                 label         display
+    1   left cerebelum crus1  left_Cerebelum_Crus1 Cerebelum_Crus1
+    2  right cerebelum crus1 right_Cerebelum_Crus1 Cerebelum_Crus1
+    3   left cerebelum crus2  left_Cerebelum_Crus2 Cerebelum_Crus2
+    4  right cerebelum crus2 right_Cerebelum_Crus2 Cerebelum_Crus2
+    5   left     cerebelum 3      left_Cerebelum_3     Cerebelum_3
+    6  right     cerebelum 3     right_Cerebelum_3     Cerebelum_3
+    7   left   cerebelum 4 5    left_Cerebelum_4_5   Cerebelum_4_5
+    8  right   cerebelum 4 5   right_Cerebelum_4_5   Cerebelum_4_5
+    9   left     cerebelum 6      left_Cerebelum_6     Cerebelum_6
+    10 right     cerebelum 6     right_Cerebelum_6     Cerebelum_6
 
 <div id="fig-aal1-1">
 
@@ -107,9 +128,45 @@ Figure 3: AAL1: cortical, subcortical, and cerebellar components.
 
 ``` r
 for (atlas in list(aal2_cortical(), aal2_subcortical(), aal2_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
+
+       hemi             region                   label            display
+    1  left         precentral         lh_Precentral_L         Precentral
+    2  left      frontal sup 2      lh_Frontal_Sup_2_L      Frontal_Sup_2
+    3  left      frontal mid 2      lh_Frontal_Mid_2_L      Frontal_Mid_2
+    4  left   frontal inf oper   lh_Frontal_Inf_Oper_L   Frontal_Inf_Oper
+    5  left    frontal inf tri    lh_Frontal_Inf_Tri_L    Frontal_Inf_Tri
+    6  left  frontal inf orb 2  lh_Frontal_Inf_Orb_2_L  Frontal_Inf_Orb_2
+    7  left      rolandic oper      lh_Rolandic_Oper_L      Rolandic_Oper
+    8  left    supp motor area    lh_Supp_Motor_Area_L    Supp_Motor_Area
+    9  left          olfactory          lh_Olfactory_L          Olfactory
+    10 left frontal sup medial lh_Frontal_Sup_Medial_L Frontal_Sup_Medial
+
+        hemi      region         label     display
+    1   left hippocampus Hippocampus_L Hippocampus
+    2  right hippocampus Hippocampus_R Hippocampus
+    3   left    amygdala    Amygdala_L    Amygdala
+    4  right    amygdala    Amygdala_R    Amygdala
+    5   left     caudate     Caudate_L     Caudate
+    6  right     caudate     Caudate_R     Caudate
+    7   left     putamen     Putamen_L     Putamen
+    8  right     putamen     Putamen_R     Putamen
+    9   left    pallidum    Pallidum_L    Pallidum
+    10 right    pallidum    Pallidum_R    Pallidum
+
+        hemi          region                 label         display
+    1   left cerebelum crus1  left_Cerebelum_Crus1 Cerebelum_Crus1
+    2  right cerebelum crus1 right_Cerebelum_Crus1 Cerebelum_Crus1
+    3   left cerebelum crus2  left_Cerebelum_Crus2 Cerebelum_Crus2
+    4  right cerebelum crus2 right_Cerebelum_Crus2 Cerebelum_Crus2
+    5   left     cerebelum 3      left_Cerebelum_3     Cerebelum_3
+    6  right     cerebelum 3     right_Cerebelum_3     Cerebelum_3
+    7   left   cerebelum 4 5    left_Cerebelum_4_5   Cerebelum_4_5
+    8  right   cerebelum 4 5   right_Cerebelum_4_5   Cerebelum_4_5
+    9   left     cerebelum 6      left_Cerebelum_6     Cerebelum_6
+    10 right     cerebelum 6     right_Cerebelum_6     Cerebelum_6
 
 <div id="fig-aal2-1">
 
@@ -139,9 +196,45 @@ Figure 6: AAL2: cortical, subcortical, and cerebellar components.
 
 ``` r
 for (atlas in list(aal3_cortical(), aal3_subcortical(), aal3_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
+
+       hemi             region                   label            display
+    1  left         precentral         lh_Precentral_L         Precentral
+    2  left      frontal sup 2      lh_Frontal_Sup_2_L      Frontal_Sup_2
+    3  left      frontal mid 2      lh_Frontal_Mid_2_L      Frontal_Mid_2
+    4  left   frontal inf oper   lh_Frontal_Inf_Oper_L   Frontal_Inf_Oper
+    5  left    frontal inf tri    lh_Frontal_Inf_Tri_L    Frontal_Inf_Tri
+    6  left  frontal inf orb 2  lh_Frontal_Inf_Orb_2_L  Frontal_Inf_Orb_2
+    7  left      rolandic oper      lh_Rolandic_Oper_L      Rolandic_Oper
+    8  left    supp motor area    lh_Supp_Motor_Area_L    Supp_Motor_Area
+    9  left          olfactory          lh_Olfactory_L          Olfactory
+    10 left frontal sup medial lh_Frontal_Sup_Medial_L Frontal_Sup_Medial
+
+        hemi      region         label     display
+    1   left hippocampus Hippocampus_L Hippocampus
+    2  right hippocampus Hippocampus_R Hippocampus
+    3   left    amygdala    Amygdala_L    Amygdala
+    4  right    amygdala    Amygdala_R    Amygdala
+    5   left     caudate     Caudate_L     Caudate
+    6  right     caudate     Caudate_R     Caudate
+    7   left     putamen     Putamen_L     Putamen
+    8  right     putamen     Putamen_R     Putamen
+    9   left    pallidum    Pallidum_L    Pallidum
+    10 right    pallidum    Pallidum_R    Pallidum
+
+        hemi           region                  label          display
+    1   left cerebellum crus1  left_Cerebellum_Crus1 Cerebellum_Crus1
+    2  right cerebellum crus1 right_Cerebellum_Crus1 Cerebellum_Crus1
+    3   left cerebellum crus2  left_Cerebellum_Crus2 Cerebellum_Crus2
+    4  right cerebellum crus2 right_Cerebellum_Crus2 Cerebellum_Crus2
+    5   left     cerebellum 3      left_Cerebellum_3     Cerebellum_3
+    6  right     cerebellum 3     right_Cerebellum_3     Cerebellum_3
+    7   left   cerebellum 4 5    left_Cerebellum_4_5   Cerebellum_4_5
+    8  right   cerebellum 4 5   right_Cerebellum_4_5   Cerebellum_4_5
+    9   left     cerebellum 6      left_Cerebellum_6     Cerebellum_6
+    10 right     cerebellum 6     right_Cerebellum_6     Cerebellum_6
 
 <div id="fig-aal3-1">
 
@@ -169,30 +262,12 @@ Figure 9: AAL3: cortical, subcortical, and cerebellar components.
 
 ## Three-dimensional visualizations
 
-The `ggseg3d_aal()` helper uses Colin27 inflated meshes for cortical
-representations and can add a translucent Colin27 pial surface for
-anatomical context around subcortical or cerebellar representations.
+The atlases live on `fsaverage5`, so `ggseg3d::ggseg3d()` renders them
+on the standard ggseg meshes with no package-specific helper:
 
 ``` r
-library(ggsegAAL)
-
-ggseg3d_aal(aal3_cortical())
-
-ggseg3d_aal(
-  aal3_subcortical(),
-  context = TRUE,
-  opacity = 0.15
-)
-
-ggseg3d_aal(
-  aal3_cerebellum(),
-  context = TRUE,
-  opacity = 0.15
-)
+ggseg3d::ggseg3d(atlas = aal3_cortical())
 ```
-
-Interactive 3D widgets are not embedded in this GitHub README; run the
-examples above in an interactive R session.
 
 ## Compatibility with previous ggsegAAL releases
 

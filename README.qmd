@@ -38,6 +38,7 @@ The development repository is [lemaitreh/ggsegAal](https://github.com/lemaitreh/
 
 ```r
 library(ggsegAAL)
+library(ggseg.formats)
 ```
 
 ## Available atlases
@@ -52,7 +53,7 @@ The subcortical 2D representations may include a contextual `Cortex` label; it i
 
 ## Two-dimensional visualizations
 
-The following calls plot each component. The cortical atlases use Colin27-based surface representations; cerebellar representations use SUIT-based geometry.
+The following calls plot each component. The cortical atlases are projected onto fsaverage5; cerebellar representations use SUIT-based geometry.
 
 ### AAL1
 
@@ -61,26 +62,10 @@ The following calls plot each component. The cortical atlases use Colin27-based 
 #| fig-cap: "AAL1: cortical, subcortical, and cerebellar components."
 #| eval: true
 library(ggsegAAL)
-library(ggseg)
-library(ggplot2)
-
-# Apply the original lookup-table colors using the atlas labels.
-# Keep the palette names unchanged (including lh_ and rh_ prefixes).
-plot_atlas_lut <- function(atlas) {
-  pal <- ggseg.formats::atlas_palette(atlas)
-  ggplot() +
-    ggseg::geom_brain(
-      atlas = atlas,
-      mapping = aes(fill = label),
-      show.legend = FALSE
-    ) +
-    scale_fill_manual(values = pal, guide = "none") +
-    theme_void() +
-    theme(legend.position = "none")
-}
+library(ggseg.formats)
 
 for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
@@ -91,7 +76,7 @@ for (atlas in list(aal1_cortical(), aal1_subcortical(), aal1_cerebellum())) {
 #| fig-cap: "AAL2: cortical, subcortical, and cerebellar components."
 #| eval: true
 for (atlas in list(aal2_cortical(), aal2_subcortical(), aal2_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
@@ -102,34 +87,19 @@ for (atlas in list(aal2_cortical(), aal2_subcortical(), aal2_cerebellum())) {
 #| fig-cap: "AAL3: cortical, subcortical, and cerebellar components."
 #| eval: true
 for (atlas in list(aal3_cortical(), aal3_subcortical(), aal3_cerebellum())) {
-  print(plot_atlas_lut(atlas))
+  print(plot(atlas))
 }
 ```
 
 ## Three-dimensional visualizations
 
-The `ggseg3d_aal()` helper uses Colin27 inflated meshes for cortical representations and can add a translucent Colin27 pial surface for anatomical context around subcortical or cerebellar representations.
+The atlases live on `fsaverage5`, so `ggseg3d::ggseg3d()` renders them on
+the standard ggseg meshes with no package-specific helper:
 
 ```{r}
 #| eval: false
-library(ggsegAAL)
-
-ggseg3d_aal(aal3_cortical())
-
-ggseg3d_aal(
-  aal3_subcortical(),
-  context = TRUE,
-  opacity = 0.15
-)
-
-ggseg3d_aal(
-  aal3_cerebellum(),
-  context = TRUE,
-  opacity = 0.15
-)
+ggseg3d::ggseg3d(atlas = aal3_cortical())
 ```
-
-Interactive 3D widgets are not embedded in this GitHub README; run the examples above in an interactive R session.
 
 ## Compatibility with previous ggsegAAL releases
 

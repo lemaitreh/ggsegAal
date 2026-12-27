@@ -1,144 +1,64 @@
-
-## Number of non-contextual subcortical regions.
-##
-## The 2D subcortical atlases contain an additional
-## contextual region labelled "Cortex", which must not be
-## included in the anatomical region count.
-
-count_subcortical <- function(atlas) {
-
-  sum(
-    !grepl(
-      "^Cortex$",
-      atlas$core$label,
-      ignore.case = TRUE
-    )
+versions <- list(
+  aal1 = list(
+    cortical = aal1_cortical,
+    subcortical = aal1_subcortical,
+    cerebellum = aal1_cerebellum,
+    regions = 116
+  ),
+  aal2 = list(
+    cortical = aal2_cortical,
+    subcortical = aal2_subcortical,
+    cerebellum = aal2_cerebellum,
+    regions = 120
+  ),
+  aal3 = list(
+    cortical = aal3_cortical,
+    subcortical = aal3_subcortical,
+    cerebellum = aal3_cerebellum,
+    regions = 166
   )
-}
+)
 
+describe("the AAL atlases", {
+  it("are ggseg_atlas objects of the right type", {
+    for (v in versions) {
+      expect_s3_class(v$cortical(), "cortical_atlas")
+      expect_s3_class(v$subcortical(), "subcortical_atlas")
+      expect_s3_class(v$cerebellum(), "cerebellar_atlas")
+    }
+  })
 
-test_that("all nine AAL atlas components are available", {
+  it("carry every region of their release across the three components", {
+    for (nm in names(versions)) {
+      v <- versions[[nm]]
+      n <- length(ggseg.formats::atlas_labels(v$cortical())) +
+        length(ggseg.formats::atlas_labels(v$subcortical())) +
+        length(ggseg.formats::atlas_labels(v$cerebellum()))
+      expect_equal(n, v$regions, info = nm)
+    }
+  })
 
-  atlases <- list(
-    aal1_cortical(),
-    aal1_subcortical(),
-    aal1_cerebellum(),
+  it("draw every region in the views they keep", {
+    for (nm in names(versions)) {
+      for (part in c("cortical", "subcortical", "cerebellum")) {
+        expect_length(
+          ggseg.formats::atlas_undrawn(versions[[nm]][[part]]()),
+          0
+        )
+      }
+    }
+  })
 
-    aal2_cortical(),
-    aal2_subcortical(),
-    aal2_cerebellum(),
+  it("put the eight vermal lobules on the midline", {
+    for (nm in names(versions)) {
+      core <- ggseg.formats::atlas_core(versions[[nm]]$cerebellum())
+      expect_equal(sum(core$hemi == "midline"), 8, info = nm)
+      expect_equal(nrow(core), 26, info = nm)
+    }
+  })
 
-    aal3_cortical(),
-    aal3_subcortical(),
-    aal3_cerebellum()
-  )
-
-  expect_length(atlases, 9)
-
-  for (x in atlases) {
-
-    expect_true(is.list(x))
-
-    expect_true(
-      all(
-        c(
-          "atlas",
-          "type",
-          "palette",
-          "core",
-          "data"
-        ) %in% names(x)
-      )
-    )
-
-    expect_gt(
-      nrow(x$core),
-      0
-    )
-  }
+  it("keep the historical accessors", {
+    expect_identical(aal(), aal1_cortical())
+    expect_identical(aal2(), aal2_cortical())
+  })
 })
-
-
-test_that("AAL1 contains 116 regions", {
-
-  expect_equal(
-    nrow(aal1_cortical()$core),
-    82
-  )
-
-  expect_equal(
-    count_subcortical(aal1_subcortical()),
-    8
-  )
-
-  expect_equal(
-    nrow(aal1_cerebellum()$core),
-    26
-  )
-
-  expect_equal(
-    nrow(aal1_cortical()$core) +
-      count_subcortical(aal1_subcortical()) +
-      nrow(aal1_cerebellum()$core),
-    116
-  )
-})
-
-
-test_that("AAL2 contains 120 regions", {
-
-  expect_equal(
-    nrow(aal2_cortical()$core),
-    86
-  )
-
-  expect_equal(
-    count_subcortical(aal2_subcortical()),
-    8
-  )
-
-  expect_equal(
-    nrow(aal2_cerebellum()$core),
-    26
-  )
-
-  expect_equal(
-    nrow(aal2_cortical()$core) +
-      count_subcortical(aal2_subcortical()) +
-      nrow(aal2_cerebellum()$core),
-    120
-  )
-})
-
-
-test_that("AAL3 contains 166 regions", {
-
-  expect_equal(
-    nrow(aal3_cortical()$core),
-    90
-  )
-
-  expect_equal(
-    count_subcortical(aal3_subcortical()),
-    50
-  )
-
-  expect_equal(
-    nrow(aal3_cerebellum()$core),
-    26
-  )
-
-  expect_equal(
-    nrow(aal3_cortical()$core) +
-      count_subcortical(aal3_subcortical()) +
-      nrow(aal3_cerebellum()$core),
-    166
-  )
-})
-
-
-test_that("historical accessors remain available", {
-  expect_identical(aal(), aal1_cortical())
-  expect_identical(aal2(), aal2_cortical())
-})
-
